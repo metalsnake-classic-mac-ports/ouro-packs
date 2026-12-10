@@ -9,7 +9,11 @@ Status (2026-12-10): phase 1 done (the format, the crate `ouro-pack`,
 Quagmire loads packs with it, its catalogues are here); phase 2 live on
 GitHub and tried once end to end with a test pack (issues #1, #2: check,
 reject, approve with a wrong and the right hash, remove); the reminder in
-`notify` is pushed. Next: phase 3, the "Get packs online..." screen.
+`notify` is pushed. Phase 3 done in Quagmire (local commits): the screen
+"Get packs online..." (ouro-ui `online`), fetching with ouro-pack's
+feature `online`, install and update; tried live against a local library
+(`OURO_PACKS_INDEX`) and the real, empty index. Still open in phase 3:
+installed packs the library no longer has. Next: phase 4, level packs.
 Open decisions are marked **(decide)**.
 
 ## The way: a GitHub repository, no server of our own
