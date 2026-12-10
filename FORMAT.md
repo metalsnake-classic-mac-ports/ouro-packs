@@ -127,10 +127,13 @@ left out, so the report is not full of follow-ups.
 
 The last check needs to know the game's files without the game's data
 (the originals' content must not be in the public repository). So each
-port's extract tool also writes a **catalogue**: per file of the data pack
-its path and, for pictures, its size, plus the patterns of extra files. No
-content, only names and numbers; it goes into the library repository,
-one per port version (`catalogue/<game>-<port version>.txt`):
+port that loads packs prints a **catalogue** of each of its games
+(`--catalogue GAME`): per file of its built-in data pack the path and, for
+pictures, the size. No content, only names and numbers. The port checks a
+pack against the same catalogue when it is installed, so the library and
+the game cannot disagree. The library keeps one per game and port version
+(`catalogue/<game>-<port version>.txt`), written by
+`tools/catalogues.sh` after a port's release:
 
 ```text
 Ouro pack catalogue 1
@@ -143,7 +146,7 @@ file sounds/128.wav
 
 A picture's size comes before its path, so a path may hold spaces. The
 data pack's own `pack.txt` is not in it. `ouro-pack catalogue` writes one
-from a data pack; the ports' extract tools can call it.
+from a data pack too, for a port that does not print its own yet.
 
 ### How the limits were chosen
 
