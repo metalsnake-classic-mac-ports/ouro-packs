@@ -1,0 +1,151 @@
+# Pack format (draft)
+
+The format of a fan dataset ("pack") for the Ouro ports, the same for all
+of them, and of the library's index. Draft of 2026-12-10, phase 1 of
+[PLAN.md](PLAN.md); nothing reads it yet. Open points are marked
+**(decide)**.
+
+## Where the ports stand (2026-12-10)
+
+| Port | Version | Data pack (`pack.txt`) | Fan datasets today |
+|---|---|---|---|
+| Quagmire + Sammy | 0.1.0 | `Quagmire data pack 1` (Sammy: second line `game Sammy the Cyclebot`) | a zip loaded over the pack, file by file, from the game library; `pack.txt` gives `name` and `game` |
+| S.C.Out | 0.2.1 | `S.C.Out data pack 1` | none |
+| Harry | 0.3.0 | `Harry the Handsome Executive data pack 8` | none; the original's custom worlds (`Hwld`) planned as level packs |
+
+What a mod can replace, by port:
+
+- **Quagmire / Sammy**: `frames/GROUP/NAME.png` (every sprite frame on its
+  own), `pictures/`, `patterns/`, `sounds/`; Sammy also `texts/ending.txt`
+  and its font. Planned: frames at a whole multiple of their size, frames
+  facing left, in-between animation steps (`roll-1+1.png`), whole sheets
+  cut into frames on loading.
+- **S.C.Out**: `graphics/tiles/`, `objects/`, fonts, `box/`, `icons/`,
+  `frame/`, `pictures/`, `sounds/`, `music/music.flac`. Its renderer maps
+  every colour to the 256-colour game palette: higher resolution and own
+  colours need an RGB renderer first (S.C.Out TODO.md).
+- **Harry**: `faces/`, `tiles/`, `pictures/`, `icons/`, `world/`,
+  `sounds/`, `world_sounds/`, `music/` (with `music/recordings/ID.wav` /
+  `.flac` played instead of a tune).
+
+Level packs: S.C.Out's levels are `levels/NNN.txt` (40 × 24, a fixed
+size), Harry's `levels/NN.txt` plus `world.txt`, Quagmire's `levels.txt`.
+None of the ports has a second set of levels with its own records yet.
+
+## The pack
+
+A zip file. In it, at the top:
+
+- `pack.toml`: the manifest (below).
+- `preview.png`: the picture shown in the library, at the game's screen
+  size or a whole multiple of it.
+- Every other file replaces the game's file of the same path (a mod), or
+  is a file of the level pack. The paths are the game's data pack paths;
+  the ports' `pack.rs` documents them.
+
+A pack with `pack.txt` and no `pack.toml` (made before this format) still
+loads in the ports, as a mod, but is not accepted by the library.
+
+## `pack.toml`
+
+```toml
+format = 1                    # this manifest format; a port refuses a larger one
+id = "smooth-sammy"           # unique in the library: a-z, 0-9 and '-', 3 to 40 characters
+name = "Smooth Sammy"
+version = "1.0.0"             # SemVer; a new upload needs a larger one
+kind = "mod"                  # "mod" or "levels"
+authors = ["Jane Doe"]
+licence = "CC-BY-4.0"         # SPDX expression
+description = """
+Sammy with twice as many animation steps.
+"""
+homepage = "https://..."      # optional
+
+[game]
+id = "sammy"                  # quagmire, sammy, scout, harry
+port = ">=0.2"                # SemVer range of the port's version it works with
+
+[graphics]                    # optional
+scale = 2                     # pictures at this whole multiple of the original's size (default 1)
+
+[limits]                      # optional, level packs: what they raise (names per game)
+platforms = 20
+enemies = 12
+```
+
+Rules:
+
+- **No list of what it replaces**: the files themselves say it, and the
+  library shows it from them. Rule 8 of the ports names "what it
+  replaces" as a field; a second list could only disagree with the files.
+  **(decide)**
+- `game.port`: the uploader states what they tried. The index offers a
+  pack only to ports in its range, and the game hides the others.
+- `limits`: each port knows its names and its largest values; a pack over
+  them, or with a name the port does not know, needs a newer port and
+  does not load (the library says so).
+- Text in UTF-8. Sizes: the manifest at most 16 KB, the description at
+  most 2000 characters.
+
+## Checks (crate `ouro-pack`)
+
+Run by the library's Actions on every submission and by the game on every
+install:
+
+- the zip: at most 50 MB, at most 5000 files, unpacked at most 500 MB
+  **(decide the last two)**; no paths with `..`, no absolute paths, no
+  links, no directories other than the game's;
+- types by extension and by content: `.png` (decoded), `.wav`, `.flac`,
+  `.ogg` (decoded), `.txt`, `.toml`; nothing else;
+- the manifest: all fields present and valid, `kind` and `game.id` known;
+- for a mod: every file is a file of the game's data pack or fits one of
+  the port's patterns for extra files (in-between steps, facing left);
+  pictures at `scale` times the original's size.
+
+The last check needs to know the game's files without the game's data
+(the originals' content must not be in the public repository). So each
+port's extract tool also writes a **catalogue**: per file of the data pack
+its path and, for pictures, its size, plus the patterns of extra files. No
+content, only names and numbers; it goes into the library repository,
+one per port version (`catalogue/<game>-<port version>.txt`).
+
+## The index
+
+`index.json` on the library's GitHub Pages, built on every merge:
+
+```json
+{
+  "format": 1,
+  "packs": [
+    {
+      "id": "smooth-sammy",
+      "name": "Smooth Sammy",
+      "kind": "mod",
+      "authors": ["Jane Doe"],
+      "licence": "CC-BY-4.0",
+      "description": "...",
+      "game": "sammy",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "port": ">=0.2",
+          "size": 1234567,
+          "sha256": "...",
+          "zip": "https://github.com/.../releases/download/sammy-smooth-sammy-1.0.0/smooth-sammy-1.0.0.zip",
+          "preview": "https://.../preview.png",
+          "approved": "2026-12-10"
+        }
+      ]
+    }
+  ]
+}
+```
+
+The game takes the newest version whose `port` range holds its own
+version.
+
+## Installed
+
+The game keeps an installed pack as `packs/<id>-<version>.zip` in its pref
+folder (Quagmire today: the file's own name), and the library's id with
+it, so it can show updates and "no longer in the library".
