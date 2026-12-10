@@ -43,8 +43,9 @@ A zip file. In it, at the top:
   is a file of the level pack. The paths are the game's data pack paths;
   the ports' `pack.rs` documents them.
 
-A pack with `pack.txt` and no `pack.toml` (made before this format) still
-loads in the ports, as a mod, but is not accepted by the library.
+Packs made before this format (Quagmire's datasets with `name` and `game`
+in a `pack.txt`) are not supported any more (decided 2026-12-10): the
+ports load only packs with a `pack.toml`.
 
 ## `pack.toml`
 
@@ -66,7 +67,7 @@ id = "sammy"                  # quagmire, sammy, scout, harry
 port = ">=0.2"                # SemVer range of the port's version it works with
 
 [graphics]                    # optional
-scale = 2                     # pictures at this whole multiple of the original's size (default 1)
+scale = 2                     # high-res: pictures at this whole multiple of the original's size (default 1)
 
 [limits]                      # optional, level packs: what they raise (names per game)
 platforms = 20
@@ -84,6 +85,10 @@ Rules:
 - `limits`: each port knows its names and its largest values; a pack over
   them, or with a name the port does not know, needs a newer port and
   does not load (the library says so).
+- `graphics.scale`: any whole number from 1 up (high-res graphics),
+  the same for every picture of the pack. Whole multiples keep the
+  game's positions, masks and collision rectangles exact; a factor like
+  1.5 would need rounding everywhere.
 - Text in UTF-8. Sizes: the manifest at most 16 KB, the description at
   most 2000 characters.
 
@@ -92,9 +97,10 @@ Rules:
 Run by the library's Actions on every submission and by the game on every
 install:
 
-- the zip: at most 50 MB, at most 5000 files, unpacked at most 500 MB
-  **(decide the last two)**; no paths with `..`, no absolute paths, no
-  links, no directories other than the game's;
+- the zip: at most 50 MB; unpacked at most 150 MB and no file packed
+  more than 20 times smaller than it is (zip bombs); at most 4 times as
+  many files as the game's data pack has (below); no paths with `..`, no
+  absolute paths, no links, no directories other than the game's;
 - types by extension and by content: `.png` (decoded), `.wav`, `.flac`,
   `.ogg` (decoded), `.txt`, `.toml`; nothing else;
 - the manifest: all fields present and valid, `kind` and `game.id` known;
@@ -108,6 +114,28 @@ port's extract tool also writes a **catalogue**: per file of the data pack
 its path and, for pictures, its size, plus the patterns of extra files. No
 content, only names and numbers; it goes into the library repository,
 one per port version (`catalogue/<game>-<port version>.txt`).
+
+### How the limits were chosen
+
+The ports' data packs (2026-12-10):
+
+| Data pack | Files | Zip | Unpacked | Factor |
+|---|---|---|---|---|
+| Quagmire | 417 | 1.0 MB | 1.9 MB | 2.0 |
+| Sammy | 724 | 1.9 MB | 3.3 MB | 1.9 |
+| S.C.Out | 781 | 3.6 MB | 4.8 MB | 1.4 |
+| Harry | 1402 | 8.3 MB | 18.5 MB | 2.3 |
+
+The packs shrink to about half in the zip: the extract tools write PNGs
+with weak compression and the WAVs and texts compress. Fan PNGs saved
+with strong compression will shrink less. 150 MB unpacked is three times
+the 50 MB zip.
+
+The number of files depends on the game: a mod that replaces every
+picture and adds in-between animation steps has several files per frame
+of the original. Four times the data pack's files (Quagmire 1668, Harry
+5608) is a first guess; to be checked against the first real mods with
+animation steps, then fixed.
 
 ## The index
 
