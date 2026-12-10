@@ -1,0 +1,727 @@
+Ouro pack catalogue 1
+game sammy
+port 0.2.0
+screen 640x480
+picture 615x14 fonts/star-trek-12.png
+file fonts/star-trek-12.txt
+picture 969x22 fonts/star-trek-18.png
+file fonts/star-trek-18.txt
+picture 13x46 frames/barrier/x0-y0.png
+picture 11x44 frames/barrier/x13-y0.png
+picture 11x44 frames/barrier/x24-y2.png
+picture 11x44 frames/barrier/x36-y2.png
+picture 11x44 frames/barrier/x47-y0.png
+picture 11x46 frames/barrier/x58-y0.png
+picture 15x4 frames/bat/x0-y0.png
+picture 15x4 frames/bat/x0-y10.png
+picture 15x4 frames/bat/x0-y15.png
+picture 15x4 frames/bat/x0-y5.png
+picture 13x5 frames/bat/x16-y0.png
+picture 9x6 frames/bat/x16-y11.png
+picture 9x5 frames/bat/x16-y6.png
+picture 7x9 frames/bat/x26-y5.png
+picture 24x32 frames/bomb-launcher/x0-y0.png
+picture 7x7 frames/bomb-launcher/x24-y0.png
+picture 40x21 frames/bomber/x0-y0.png
+picture 40x23 frames/bomber/x41-y0.png
+picture 42x27 frames/bomber/x82-y0.png
+picture 15x15 frames/bonus/x0-y0.png
+picture 15x15 frames/bonus/x0-y112.png
+picture 15x15 frames/bonus/x0-y128.png
+picture 15x15 frames/bonus/x0-y144.png
+picture 15x15 frames/bonus/x0-y16.png
+picture 15x15 frames/bonus/x0-y160.png
+picture 15x15 frames/bonus/x0-y176.png
+picture 15x15 frames/bonus/x0-y192.png
+picture 15x15 frames/bonus/x0-y208.png
+picture 15x15 frames/bonus/x0-y224.png
+picture 15x15 frames/bonus/x0-y240.png
+picture 15x15 frames/bonus/x0-y256.png
+picture 15x15 frames/bonus/x0-y272.png
+picture 15x15 frames/bonus/x0-y288.png
+picture 15x15 frames/bonus/x0-y304.png
+picture 15x15 frames/bonus/x0-y32.png
+picture 15x15 frames/bonus/x0-y320.png
+picture 15x15 frames/bonus/x0-y336.png
+picture 15x15 frames/bonus/x0-y48.png
+picture 15x15 frames/bonus/x0-y64.png
+picture 15x15 frames/bonus/x0-y80.png
+picture 15x15 frames/bonus/x0-y96.png
+picture 15x15 frames/bonus/x16-y0.png
+picture 15x15 frames/bonus/x16-y112.png
+picture 15x15 frames/bonus/x16-y128.png
+picture 15x15 frames/bonus/x16-y144.png
+picture 15x15 frames/bonus/x16-y16.png
+picture 15x15 frames/bonus/x16-y160.png
+picture 15x15 frames/bonus/x16-y176.png
+picture 15x15 frames/bonus/x16-y192.png
+picture 15x15 frames/bonus/x16-y208.png
+picture 15x15 frames/bonus/x16-y224.png
+picture 15x15 frames/bonus/x16-y240.png
+picture 15x15 frames/bonus/x16-y256.png
+picture 15x15 frames/bonus/x16-y272.png
+picture 15x15 frames/bonus/x16-y288.png
+picture 15x15 frames/bonus/x16-y304.png
+picture 15x15 frames/bonus/x16-y32.png
+picture 15x15 frames/bonus/x16-y320.png
+picture 15x15 frames/bonus/x16-y336.png
+picture 15x15 frames/bonus/x16-y48.png
+picture 15x15 frames/bonus/x16-y64.png
+picture 15x15 frames/bonus/x16-y80.png
+picture 15x15 frames/bonus/x16-y96.png
+picture 15x15 frames/bonus/x32-y0.png
+picture 15x15 frames/bonus/x32-y112.png
+picture 15x15 frames/bonus/x32-y128.png
+picture 15x15 frames/bonus/x32-y144.png
+picture 15x15 frames/bonus/x32-y16.png
+picture 15x15 frames/bonus/x32-y160.png
+picture 15x15 frames/bonus/x32-y176.png
+picture 15x15 frames/bonus/x32-y192.png
+picture 15x15 frames/bonus/x32-y208.png
+picture 15x15 frames/bonus/x32-y224.png
+picture 15x15 frames/bonus/x32-y240.png
+picture 15x15 frames/bonus/x32-y256.png
+picture 15x15 frames/bonus/x32-y272.png
+picture 15x15 frames/bonus/x32-y288.png
+picture 15x15 frames/bonus/x32-y304.png
+picture 15x15 frames/bonus/x32-y32.png
+picture 15x15 frames/bonus/x32-y320.png
+picture 15x15 frames/bonus/x32-y336.png
+picture 15x15 frames/bonus/x32-y48.png
+picture 15x15 frames/bonus/x32-y64.png
+picture 15x15 frames/bonus/x32-y80.png
+picture 15x15 frames/bonus/x32-y96.png
+picture 16x9 frames/crawler/x0-y0.png
+picture 8x4 frames/crawler/x0-y10.png
+picture 8x4 frames/crawler/x0-y15.png
+picture 13x9 frames/crawler/x17-y0.png
+picture 8x4 frames/crawler/x18-y10.png
+picture 8x4 frames/crawler/x18-y15.png
+picture 6x6 frames/crawler/x31-y3.png
+picture 8x4 frames/crawler/x9-y10.png
+picture 8x4 frames/crawler/x9-y15.png
+picture 27x15 frames/dog/x0-y0.png
+picture 27x15 frames/dog/x0-y112.png
+picture 25x15 frames/dog/x0-y128.png
+picture 28x14 frames/dog/x0-y144.png
+picture 28x14 frames/dog/x0-y159.png
+picture 27x15 frames/dog/x0-y16.png
+picture 22x15 frames/dog/x0-y174.png
+picture 17x15 frames/dog/x0-y190.png
+picture 11x15 frames/dog/x0-y206.png
+picture 17x15 frames/dog/x0-y222.png
+picture 22x15 frames/dog/x0-y238.png
+picture 27x15 frames/dog/x0-y32.png
+picture 27x15 frames/dog/x0-y48.png
+picture 27x15 frames/dog/x0-y64.png
+picture 27x15 frames/dog/x0-y80.png
+picture 27x15 frames/dog/x0-y96.png
+picture 27x15 frames/dog/x29-y0.png
+picture 27x15 frames/dog/x29-y112.png
+picture 25x15 frames/dog/x29-y128.png
+picture 28x14 frames/dog/x29-y144.png
+picture 28x14 frames/dog/x29-y159.png
+picture 27x15 frames/dog/x29-y16.png
+picture 27x15 frames/dog/x29-y32.png
+picture 27x15 frames/dog/x29-y48.png
+picture 27x15 frames/dog/x29-y64.png
+picture 27x15 frames/dog/x29-y80.png
+picture 27x15 frames/dog/x29-y96.png
+picture 31x27 frames/dragon/x0-y0.png
+picture 31x27 frames/dragon/x0-y108.png
+picture 31x27 frames/dragon/x0-y135.png
+picture 31x27 frames/dragon/x0-y27.png
+picture 31x27 frames/dragon/x0-y54.png
+picture 31x27 frames/dragon/x0-y81.png
+picture 31x27 frames/dragon/x32-y0.png
+picture 31x27 frames/dragon/x32-y108.png
+picture 31x27 frames/dragon/x32-y135.png
+picture 31x27 frames/dragon/x32-y27.png
+picture 31x27 frames/dragon/x32-y54.png
+picture 31x27 frames/dragon/x32-y81.png
+picture 35x47 frames/ending/x0-y0.png
+picture 47x26 frames/ending/x0-y66.png
+picture 26x60 frames/ending/x108-y0.png
+picture 12x24 frames/ending/x126-y68.png
+picture 23x52 frames/ending/x135-y0.png
+picture 24x19 frames/ending/x139-y73.png
+picture 31x52 frames/ending/x159-y0.png
+picture 7x26 frames/ending/x166-y66.png
+picture 12x53 frames/ending/x191-y0.png
+picture 26x65 frames/ending/x204-y0.png
+picture 35x47 frames/ending/x36-y0.png
+picture 24x19 frames/ending/x49-y73.png
+picture 35x47 frames/ending/x72-y0.png
+picture 37x26 frames/ending/x88-y66.png
+picture 19x10 frames/eyeball/x0-y0.png
+picture 19x12 frames/eyeball/x0-y11.png
+picture 14x18 frames/eyeball/x0-y116.png
+picture 17x16 frames/eyeball/x0-y135.png
+picture 18x14 frames/eyeball/x0-y152.png
+picture 19x12 frames/eyeball/x0-y167.png
+picture 19x10 frames/eyeball/x0-y180.png
+picture 19x10 frames/eyeball/x0-y191.png
+picture 19x10 frames/eyeball/x0-y202.png
+picture 19x10 frames/eyeball/x0-y213.png
+picture 21x16 frames/eyeball/x0-y224.png
+picture 18x14 frames/eyeball/x0-y24.png
+picture 16x17 frames/eyeball/x0-y39.png
+picture 14x18 frames/eyeball/x0-y57.png
+picture 12x19 frames/eyeball/x0-y76.png
+picture 11x19 frames/eyeball/x0-y96.png
+picture 9x14 frames/falling-ice/x0-y0.png
+picture 9x19 frames/falling-ice/x0-y15.png
+picture 9x24 frames/falling-ice/x0-y35.png
+picture 9x14 frames/falling-ice/x10-y0.png
+picture 9x19 frames/falling-ice/x10-y15.png
+picture 9x24 frames/falling-ice/x10-y35.png
+picture 47x43 frames/guard/x0-y0.png
+picture 13x43 frames/guard/x48-y0.png
+picture 13x48 frames/guard/x62-y0.png
+picture 13x53 frames/guard/x76-y0.png
+picture 6x12 frames/hook/x0-y0.png
+picture 17x32 frames/hopper/x0-y0.png
+picture 17x36 frames/hopper/x108-y0.png
+picture 17x34 frames/hopper/x126-y0.png
+picture 17x32 frames/hopper/x144-y0.png
+picture 17x30 frames/hopper/x162-y0.png
+picture 17x34 frames/hopper/x18-y0.png
+picture 17x36 frames/hopper/x180-y0.png
+picture 17x36 frames/hopper/x198-y0.png
+picture 17x36 frames/hopper/x216-y0.png
+picture 17x32 frames/hopper/x234-y0.png
+picture 11x9 frames/hopper/x252-y0.png
+picture 11x9 frames/hopper/x252-y10.png
+picture 11x9 frames/hopper/x252-y20.png
+picture 17x30 frames/hopper/x264-y0.png
+picture 17x32 frames/hopper/x282-y0.png
+picture 17x34 frames/hopper/x300-y0.png
+picture 17x36 frames/hopper/x318-y0.png
+picture 17x36 frames/hopper/x36-y0.png
+picture 17x36 frames/hopper/x54-y0.png
+picture 17x36 frames/hopper/x72-y0.png
+picture 17x36 frames/hopper/x90-y0.png
+picture 21x6 frames/inchworm/x0-y0.png
+picture 19x6 frames/inchworm/x0-y105.png
+picture 19x6 frames/inchworm/x0-y112.png
+picture 21x6 frames/inchworm/x0-y119.png
+picture 19x6 frames/inchworm/x0-y14.png
+picture 19x6 frames/inchworm/x0-y21.png
+picture 19x6 frames/inchworm/x0-y28.png
+picture 19x6 frames/inchworm/x0-y35.png
+picture 19x6 frames/inchworm/x0-y42.png
+picture 19x6 frames/inchworm/x0-y49.png
+picture 21x6 frames/inchworm/x0-y56.png
+picture 21x6 frames/inchworm/x0-y63.png
+picture 19x6 frames/inchworm/x0-y7.png
+picture 19x6 frames/inchworm/x0-y70.png
+picture 19x6 frames/inchworm/x0-y77.png
+picture 19x6 frames/inchworm/x0-y84.png
+picture 19x6 frames/inchworm/x0-y91.png
+picture 19x6 frames/inchworm/x0-y98.png
+picture 20x6 frames/inchworm/x22-y0.png
+picture 16x6 frames/inchworm/x22-y105.png
+picture 14x6 frames/inchworm/x22-y112.png
+picture 16x6 frames/inchworm/x22-y14.png
+picture 14x6 frames/inchworm/x22-y21.png
+picture 20x6 frames/inchworm/x22-y28.png
+picture 18x6 frames/inchworm/x22-y35.png
+picture 16x6 frames/inchworm/x22-y42.png
+picture 14x6 frames/inchworm/x22-y49.png
+picture 20x6 frames/inchworm/x22-y63.png
+picture 18x6 frames/inchworm/x22-y7.png
+picture 18x6 frames/inchworm/x22-y70.png
+picture 16x6 frames/inchworm/x22-y77.png
+picture 14x6 frames/inchworm/x22-y84.png
+picture 20x6 frames/inchworm/x22-y91.png
+picture 18x6 frames/inchworm/x22-y98.png
+picture 31x24 frames/kind-23/x0-y0.png
+picture 31x24 frames/kind-23/x0-y100.png
+picture 31x24 frames/kind-23/x0-y125.png
+picture 31x24 frames/kind-23/x0-y25.png
+picture 31x24 frames/kind-23/x0-y50.png
+picture 31x24 frames/kind-23/x0-y75.png
+picture 20x38 frames/knight/x0-y0.png
+picture 45x38 frames/knight/x0-y39.png
+picture 16x38 frames/knight/x110-y0.png
+picture 22x38 frames/knight/x114-y39.png
+picture 17x38 frames/knight/x127-y0.png
+picture 23x38 frames/knight/x137-y39.png
+picture 18x38 frames/knight/x145-y0.png
+picture 20x38 frames/knight/x161-y39.png
+picture 20x38 frames/knight/x164-y0.png
+picture 18x3 frames/knight/x182-y39.png
+picture 16x9 frames/knight/x182-y43.png
+picture 17x8 frames/knight/x182-y53.png
+picture 18x5 frames/knight/x182-y62.png
+picture 45x38 frames/knight/x185-y0.png
+picture 18x3 frames/knight/x201-y39.png
+picture 18x5 frames/knight/x201-y62.png
+picture 17x8 frames/knight/x202-y53.png
+picture 16x9 frames/knight/x203-y43.png
+picture 18x38 frames/knight/x21-y0.png
+picture 17x38 frames/knight/x40-y0.png
+picture 20x38 frames/knight/x46-y39.png
+picture 17x38 frames/knight/x58-y0.png
+picture 23x38 frames/knight/x67-y39.png
+picture 17x38 frames/knight/x76-y0.png
+picture 22x38 frames/knight/x91-y39.png
+picture 15x38 frames/knight/x94-y0.png
+picture 13x23 frames/laser/x0-y0.png
+picture 13x23 frames/laser/x0-y112.png
+picture 18x21 frames/laser/x0-y24.png
+picture 20x16 frames/laser/x0-y46.png
+picture 20x9 frames/laser/x0-y63.png
+picture 20x16 frames/laser/x0-y73.png
+picture 18x21 frames/laser/x0-y90.png
+picture 15x5 frames/laser/x21-y0.png
+picture 10x19 frames/laser/x21-y118.png
+picture 5x15 frames/laser/x21-y14.png
+picture 13x13 frames/laser/x21-y30.png
+picture 13x13 frames/laser/x21-y44.png
+picture 10x19 frames/laser/x21-y58.png
+picture 16x1 frames/laser/x21-y6.png
+picture 10x19 frames/laser/x21-y78.png
+picture 15x5 frames/laser/x21-y8.png
+picture 10x19 frames/laser/x21-y98.png
+picture 5x15 frames/laser/x27-y14.png
+picture 13x23 frames/laser/x32-y58.png
+picture 13x23 frames/laser/x46-y0.png
+picture 13x23 frames/laser/x46-y112.png
+picture 18x21 frames/laser/x46-y24.png
+picture 20x16 frames/laser/x46-y46.png
+picture 20x9 frames/laser/x46-y63.png
+picture 20x16 frames/laser/x46-y73.png
+picture 18x21 frames/laser/x46-y90.png
+picture 15x5 frames/laser/x67-y0.png
+picture 10x19 frames/laser/x67-y118.png
+picture 5x15 frames/laser/x67-y14.png
+picture 13x13 frames/laser/x67-y30.png
+picture 13x13 frames/laser/x67-y44.png
+picture 10x19 frames/laser/x67-y58.png
+picture 16x1 frames/laser/x67-y6.png
+picture 10x19 frames/laser/x67-y78.png
+picture 15x5 frames/laser/x67-y8.png
+picture 10x19 frames/laser/x67-y98.png
+picture 5x15 frames/laser/x73-y14.png
+picture 13x23 frames/laser/x78-y58.png
+picture 50x24 frames/launcher/x0-y0.png
+picture 50x24 frames/launcher/x0-y29.png
+picture 8x8 frames/launcher/x104-y0.png
+picture 8x8 frames/launcher/x104-y29.png
+picture 26x28 frames/launcher/x51-y0.png
+picture 26x28 frames/launcher/x51-y29.png
+picture 25x28 frames/launcher/x78-y0.png
+picture 25x28 frames/launcher/x78-y29.png
+picture 11x12 frames/lock-buttons/x0-y0.png
+picture 11x12 frames/lock-buttons/x0-y13.png
+picture 11x12 frames/lock-buttons/x0-y26.png
+picture 11x12 frames/lock-buttons/x0-y39.png
+picture 11x12 frames/lock-buttons/x0-y52.png
+picture 11x12 frames/lock-buttons/x0-y65.png
+picture 11x12 frames/lock-buttons/x12-y26.png
+picture 79x47 frames/mine/x0-y0.png
+picture 12x5 frames/mine/x79-y0.png
+picture 18x5 frames/mine/x79-y6.png
+picture 69x76 frames/pelican/x0-y0.png
+picture 10x5 frames/pelican/x0-y77.png
+picture 10x5 frames/pelican/x0-y83.png
+picture 18x22 frames/pelican/x0-y89.png
+picture 40x24 frames/pelican/x111-y0.png
+picture 40x21 frames/pelican/x111-y25.png
+picture 40x21 frames/pelican/x111-y47.png
+picture 40x21 frames/pelican/x111-y69.png
+picture 40x21 frames/pelican/x111-y91.png
+picture 34x14 frames/pelican/x152-y0.png
+picture 34x11 frames/pelican/x152-y15.png
+picture 34x11 frames/pelican/x152-y27.png
+picture 34x11 frames/pelican/x152-y39.png
+picture 34x11 frames/pelican/x152-y51.png
+picture 34x15 frames/pelican/x187-y0.png
+picture 34x12 frames/pelican/x187-y16.png
+picture 34x12 frames/pelican/x187-y29.png
+picture 34x12 frames/pelican/x187-y42.png
+picture 34x12 frames/pelican/x187-y55.png
+picture 40x24 frames/pelican/x222-y0.png
+picture 40x21 frames/pelican/x222-y25.png
+picture 40x21 frames/pelican/x222-y47.png
+picture 40x21 frames/pelican/x222-y69.png
+picture 40x21 frames/pelican/x222-y91.png
+picture 40x46 frames/pelican/x263-y0.png
+picture 40x21 frames/pelican/x263-y47.png
+picture 40x21 frames/pelican/x263-y69.png
+picture 40x21 frames/pelican/x263-y91.png
+picture 18x21 frames/pelican/x46-y90.png
+picture 40x24 frames/pelican/x70-y0.png
+picture 40x21 frames/pelican/x70-y25.png
+picture 40x21 frames/pelican/x70-y47.png
+picture 40x21 frames/pelican/x70-y69.png
+picture 40x21 frames/pelican/x70-y91.png
+picture 106x32 frames/platforms-133/x0-y0.png
+picture 62x6 frames/platforms-133/x0-y33.png
+picture 11x20 frames/platforms-133/x107-y0.png
+picture 10x8 frames/platforms-133/x107-y21.png
+picture 90x32 frames/platforms-156/x0-y0.png
+picture 62x6 frames/platforms-156/x0-y33.png
+picture 11x20 frames/platforms-156/x107-y0.png
+picture 10x8 frames/platforms-156/x107-y21.png
+picture 8x29 frames/platforms-156/x90-y0.png
+picture 8x29 frames/platforms-156/x98-y0.png
+picture 106x32 frames/platforms-170/x0-y0.png
+picture 62x6 frames/platforms-170/x0-y33.png
+picture 11x20 frames/platforms-170/x107-y0.png
+picture 10x8 frames/platforms-170/x107-y21.png
+picture 106x32 frames/platforms-172/x0-y0.png
+picture 62x6 frames/platforms-172/x0-y33.png
+picture 11x20 frames/platforms-172/x107-y0.png
+picture 10x8 frames/platforms-172/x107-y21.png
+picture 106x32 frames/platforms-174/x0-y0.png
+picture 62x6 frames/platforms-174/x0-y33.png
+picture 11x20 frames/platforms-174/x107-y0.png
+picture 10x8 frames/platforms-174/x107-y21.png
+picture 18x32 frames/red-robot/x0-y0.png
+picture 18x32 frames/red-robot/x0-y33.png
+picture 18x32 frames/red-robot/x19-y0.png
+picture 18x32 frames/red-robot/x19-y33.png
+picture 18x32 frames/red-robot/x38-y0.png
+picture 18x32 frames/red-robot/x38-y33.png
+picture 18x32 frames/red-robot/x57-y0.png
+picture 18x32 frames/red-robot/x57-y33.png
+picture 16x5 frames/red-robot/x76-y0.png
+picture 18x32 frames/red-robot/x76-y12.png
+picture 16x5 frames/red-robot/x76-y6.png
+picture 11x44 frames/robot/x0-y4.png
+picture 12x44 frames/robot/x0-y49.png
+picture 11x44 frames/robot/x0-y94.png
+picture 11x44 frames/robot/x103-y49.png
+picture 11x44 frames/robot/x11-y94.png
+picture 12x39 frames/robot/x111-y94.png
+picture 12x43 frames/robot/x114-y4.png
+picture 11x44 frames/robot/x115-y49.png
+picture 10x44 frames/robot/x12-y4.png
+picture 12x35 frames/robot/x123-y94.png
+picture 12x42 frames/robot/x127-y4.png
+picture 11x44 frames/robot/x127-y49.png
+picture 12x44 frames/robot/x13-y49.png
+picture 12x30 frames/robot/x135-y94.png
+picture 11x44 frames/robot/x139-y49.png
+picture 12x41 frames/robot/x140-y4.png
+picture 12x26 frames/robot/x147-y94.png
+picture 11x44 frames/robot/x151-y49.png
+picture 17x43 frames/robot/x153-y4.png
+picture 12x23 frames/robot/x159-y94.png
+picture 11x44 frames/robot/x163-y49.png
+picture 17x42 frames/robot/x171-y4.png
+picture 11x44 frames/robot/x175-y49.png
+picture 17x44 frames/robot/x187-y49.png
+picture 17x41 frames/robot/x189-y4.png
+picture 17x44 frames/robot/x205-y49.png
+picture 11x44 frames/robot/x207-y4.png
+picture 11x43 frames/robot/x219-y4.png
+picture 11x44 frames/robot/x22-y94.png
+picture 17x44 frames/robot/x223-y49.png
+picture 11x44 frames/robot/x23-y4.png
+picture 11x42 frames/robot/x231-y4.png
+picture 17x44 frames/robot/x241-y49.png
+picture 11x40 frames/robot/x243-y4.png
+picture 12x46 frames/robot/x255-y0.png
+picture 15x44 frames/robot/x259-y49.png
+picture 12x44 frames/robot/x26-y49.png
+picture 12x48 frames/robot/x268-y0.png
+picture 15x44 frames/robot/x275-y49.png
+picture 14x45 frames/robot/x281-y0.png
+picture 15x44 frames/robot/x291-y49.png
+picture 15x39 frames/robot/x296-y0.png
+picture 15x44 frames/robot/x307-y49.png
+picture 16x28 frames/robot/x312-y0.png
+picture 16x17 frames/robot/x312-y29.png
+picture 15x44 frames/robot/x323-y49.png
+picture 27x44 frames/robot/x329-y0.png
+picture 11x44 frames/robot/x33-y94.png
+picture 15x44 frames/robot/x339-y49.png
+picture 11x44 frames/robot/x35-y4.png
+picture 15x44 frames/robot/x355-y49.png
+picture 11x45 frames/robot/x356-y0.png
+picture 11x48 frames/robot/x367-y0.png
+picture 15x44 frames/robot/x371-y49.png
+picture 11x51 frames/robot/x386-y0.png
+picture 11x54 frames/robot/x386-y52.png
+picture 12x44 frames/robot/x39-y49.png
+picture 11x44 frames/robot/x44-y94.png
+picture 12x44 frames/robot/x47-y4.png
+picture 12x44 frames/robot/x52-y49.png
+picture 11x44 frames/robot/x55-y94.png
+picture 35x44 frames/robot/x60-y4.png
+picture 12x44 frames/robot/x65-y49.png
+picture 11x44 frames/robot/x66-y94.png
+picture 11x44 frames/robot/x77-y94.png
+picture 12x44 frames/robot/x78-y49.png
+picture 11x44 frames/robot/x88-y94.png
+picture 11x44 frames/robot/x91-y49.png
+picture 17x44 frames/robot/x96-y4.png
+picture 12x42 frames/robot/x99-y94.png
+picture 33x7 frames/rotor/x0-y0.png
+picture 25x7 frames/rotor/x0-y16.png
+picture 21x7 frames/rotor/x0-y24.png
+picture 15x7 frames/rotor/x0-y32.png
+picture 29x7 frames/rotor/x0-y40.png
+picture 11x9 frames/rotor/x0-y64.png
+picture 29x7 frames/rotor/x0-y8.png
+picture 15x7 frames/rotor/x14-y64.png
+picture 9x7 frames/rotor/x16-y32.png
+picture 25x7 frames/rotor/x4-y48.png
+picture 21x7 frames/rotor/x8-y56.png
+picture 42x12 frames/slicer/x0-y0.png
+picture 58x16 frames/slicer/x43-y0.png
+picture 29x32 frames/small/x0-y0.png
+picture 25x12 frames/small/x0-y33.png
+picture 27x18 frames/small/x0-y46.png
+picture 3x5 frames/small/x26-y40.png
+picture 9x7 frames/small/x28-y46.png
+picture 8x9 frames/small/x28-y55.png
+picture 27x18 frames/small/x30-y0.png
+picture 25x12 frames/small/x30-y19.png
+picture 3x5 frames/small/x30-y40.png
+picture 3x5 frames/small/x34-y40.png
+picture 8x9 frames/small/x37-y55.png
+picture 7x13 frames/small/x38-y32.png
+picture 7x5 frames/small/x38-y46.png
+picture 5x4 frames/small/x46-y46.png
+picture 8x9 frames/small/x46-y55.png
+picture 2x2 frames/small/x52-y46.png
+picture 25x19 frames/spikes/x0-y0.png
+picture 25x3 frames/spikes/x0-y104.png
+picture 25x17 frames/spikes/x0-y20.png
+picture 25x15 frames/spikes/x0-y38.png
+picture 25x13 frames/spikes/x0-y54.png
+picture 25x11 frames/spikes/x0-y68.png
+picture 25x9 frames/spikes/x0-y80.png
+picture 25x7 frames/spikes/x0-y90.png
+picture 25x5 frames/spikes/x0-y98.png
+picture 66x74 frames/witch/x0-y0.png
+picture 66x6 frames/witch/x0-y74.png
+picture 36x28 frames/witch/x0-y80.png
+picture 29x47 frames/wizard-2/x0-y0.png
+picture 15x15 frames/wizard-2/x0-y48.png
+picture 15x15 frames/wizard-2/x112-y48.png
+picture 29x47 frames/wizard-2/x120-y0.png
+picture 29x47 frames/wizard-2/x150-y0.png
+picture 15x15 frames/wizard-2/x16-y48.png
+picture 29x47 frames/wizard-2/x180-y0.png
+picture 31x47 frames/wizard-2/x210-y0.png
+picture 35x47 frames/wizard-2/x242-y0.png
+picture 29x38 frames/wizard-2/x278-y0.png
+picture 29x47 frames/wizard-2/x30-y0.png
+picture 25x29 frames/wizard-2/x308-y0.png
+picture 15x15 frames/wizard-2/x309-y31.png
+picture 15x15 frames/wizard-2/x32-y48.png
+picture 21x21 frames/wizard-2/x334-y0.png
+picture 15x15 frames/wizard-2/x356-y0.png
+picture 27x45 frames/wizard-2/x372-y0.png
+picture 15x15 frames/wizard-2/x48-y48.png
+picture 29x47 frames/wizard-2/x60-y0.png
+picture 15x15 frames/wizard-2/x64-y48.png
+picture 15x15 frames/wizard-2/x80-y48.png
+picture 29x47 frames/wizard-2/x90-y0.png
+picture 15x15 frames/wizard-2/x96-y48.png
+picture 29x47 frames/wizard/x0-y0.png
+picture 15x15 frames/wizard/x0-y48.png
+picture 15x15 frames/wizard/x112-y48.png
+picture 29x47 frames/wizard/x120-y0.png
+picture 29x47 frames/wizard/x150-y0.png
+picture 15x15 frames/wizard/x16-y48.png
+picture 29x47 frames/wizard/x180-y0.png
+picture 31x47 frames/wizard/x210-y0.png
+picture 35x47 frames/wizard/x242-y0.png
+picture 29x38 frames/wizard/x278-y0.png
+picture 29x47 frames/wizard/x30-y0.png
+picture 25x29 frames/wizard/x308-y0.png
+picture 15x15 frames/wizard/x309-y31.png
+picture 15x15 frames/wizard/x32-y48.png
+picture 21x21 frames/wizard/x334-y0.png
+picture 15x15 frames/wizard/x356-y0.png
+picture 27x45 frames/wizard/x372-y0.png
+picture 15x15 frames/wizard/x48-y48.png
+picture 29x47 frames/wizard/x60-y0.png
+picture 15x15 frames/wizard/x64-y48.png
+picture 15x15 frames/wizard/x80-y48.png
+picture 29x47 frames/wizard/x90-y0.png
+picture 15x15 frames/wizard/x96-y48.png
+picture 32x32 icons/130.png
+picture 32x32 icons/131.png
+file levels.txt
+picture 8x8 patterns/128.png
+picture 128x128 patterns/129.png
+picture 128x128 patterns/130.png
+picture 64x64 patterns/131.png
+picture 256x128 patterns/132.png
+picture 128x128 patterns/133.png
+picture 128x128 patterns/134.png
+picture 256x128 patterns/135.png
+picture 128x128 patterns/136.png
+picture 128x128 patterns/137.png
+picture 256x128 patterns/138.png
+picture 640x480 pictures/128.png
+picture 639x52 pictures/129.png
+picture 400x245 pictures/130.png
+picture 57x64 pictures/131.png
+picture 57x64 pictures/132.png
+picture 118x39 pictures/133.png
+picture 118x39 pictures/134.png
+picture 21x240 pictures/135.png
+picture 21x240 pictures/136.png
+picture 397x138 pictures/137.png
+picture 397x138 pictures/138.png
+picture 112x57 pictures/139.png
+picture 112x57 pictures/140.png
+picture 120x55 pictures/143.png
+picture 63x162 pictures/144.png
+picture 63x162 pictures/145.png
+picture 69x46 pictures/146.png
+picture 69x46 pictures/147.png
+picture 66x108 pictures/148.png
+picture 66x108 pictures/149.png
+picture 191x52 pictures/150.png
+picture 37x19 pictures/152.png
+picture 37x19 pictures/153.png
+picture 33x19 pictures/154.png
+picture 33x19 pictures/155.png
+picture 118x39 pictures/156.png
+picture 118x39 pictures/157.png
+picture 25x107 pictures/158.png
+picture 25x107 pictures/159.png
+picture 97x47 pictures/160.png
+picture 97x47 pictures/161.png
+picture 267x12 pictures/162.png
+picture 512x342 pictures/163.png
+picture 467x256 pictures/164.png
+picture 467x256 pictures/165.png
+picture 31x32 pictures/166.png
+picture 31x32 pictures/167.png
+picture 94x65 pictures/168.png
+picture 94x65 pictures/169.png
+picture 118x39 pictures/170.png
+picture 118x39 pictures/171.png
+picture 118x39 pictures/172.png
+picture 118x39 pictures/173.png
+picture 118x39 pictures/174.png
+picture 118x39 pictures/175.png
+picture 101x16 pictures/176.png
+picture 101x16 pictures/177.png
+picture 89x53 pictures/178.png
+picture 89x53 pictures/179.png
+picture 512x237 pictures/180.png
+picture 604x416 pictures/185.png
+picture 33x73 pictures/186.png
+picture 33x73 pictures/187.png
+picture 6x12 pictures/188.png
+picture 6x12 pictures/189.png
+picture 23x77 pictures/191.png
+picture 11x12 pictures/192.png
+picture 335x36 pictures/193.png
+picture 335x36 pictures/194.png
+picture 399x63 pictures/195.png
+picture 399x63 pictures/196.png
+picture 303x112 pictures/197.png
+picture 303x112 pictures/198.png
+picture 42x125 pictures/199.png
+picture 42x125 pictures/200.png
+picture 230x77 pictures/201.png
+picture 230x77 pictures/202.png
+picture 91x137 pictures/203.png
+picture 91x137 pictures/204.png
+picture 19x59 pictures/205.png
+picture 19x59 pictures/206.png
+picture 57x253 pictures/207.png
+picture 57x253 pictures/208.png
+picture 31x149 pictures/209.png
+picture 31x149 pictures/210.png
+picture 124x27 pictures/211.png
+picture 124x27 pictures/212.png
+picture 399x63 pictures/214.png
+picture 399x63 pictures/215.png
+picture 512x237 pictures/216.png
+picture 47x351 pictures/220.png
+picture 31x175 pictures/221.png
+picture 267x12 pictures/300.png
+picture 512x237 pictures/301.png
+picture 512x237 pictures/302.png
+picture 267x12 pictures/303.png
+picture 512x237 pictures/304.png
+picture 267x12 pictures/305.png
+picture 512x237 pictures/306.png
+picture 512x237 pictures/307.png
+picture 512x237 pictures/308.png
+picture 512x237 pictures/309.png
+picture 267x12 pictures/310.png
+picture 230x92 pictures/311.png
+picture 230x92 pictures/312.png
+picture 512x237 pictures/840.png
+picture 267x12 pictures/841.png
+file sounds/398.wav
+file sounds/399.wav
+file sounds/400.wav
+file sounds/401.wav
+file sounds/402.wav
+file sounds/403.wav
+file sounds/404.wav
+file sounds/405.wav
+file sounds/406.wav
+file sounds/407.wav
+file sounds/408.wav
+file sounds/409.wav
+file sounds/410.wav
+file sounds/411.wav
+file sounds/412.wav
+file sounds/413.wav
+file sounds/414.wav
+file sounds/415.wav
+file sounds/416.wav
+file sounds/417.wav
+file sounds/418.wav
+file sounds/419.wav
+file sounds/420.wav
+file sounds/421.wav
+file sounds/422.wav
+file sounds/423.wav
+file sounds/424.wav
+file sounds/425.wav
+file sounds/426.wav
+file sounds/427.wav
+file sounds/428.wav
+file sounds/429.wav
+file sounds/430.wav
+file sounds/431.wav
+file sounds/432.wav
+file sounds/433.wav
+file sounds/434.wav
+file sounds/435.wav
+file sounds/436.wav
+file sounds/437.wav
+file sounds/438.wav
+file sounds/439.wav
+file sounds/440.wav
+file sounds/441.wav
+file sounds/442.wav
+file sounds/443.wav
+file sounds/444.wav
+file sounds/445.wav
+file sounds/446.wav
+file sounds/447.wav
+file sounds/448.wav
+file sounds/449.wav
+file sounds/450.wav
+file sounds/451.wav
+file sounds/452.wav
+file sounds/453.wav
+file sounds/454.wav
+file sounds/455.wav
+file sounds/456.wav
+file sounds/457.wav
+file sounds/458.wav
+file sounds/459.wav
+file sounds/460.wav
+file sounds/461.wav
+file sounds/462.wav
+file texts/ending.txt
+file texts/notes.txt
