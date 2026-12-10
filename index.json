@@ -1,27 +1,4 @@
 {
   "format": 1,
-  "packs": [
-    {
-      "id": "test-pack",
-      "name": "Test Pack",
-      "kind": "mod",
-      "authors": [
-        "MetalSnake"
-      ],
-      "licence": "CC0-1.0",
-      "description": "A test of the library's workflows: Sammy's title as a plain blue picture. Removed again.",
-      "game": "sammy",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "port": "*",
-          "size": 821,
-          "sha256": "3b2cfec06645fc04950af68605788459c062477d662f8e4c5b19e922abb77eeb",
-          "zip": "https://github.com/metalsnake-classic-mac-ports/ouro-packs/releases/download/sammy-test-pack-1.0.0/test-pack-1.0.0.zip",
-          "preview": "https://github.com/metalsnake-classic-mac-ports/ouro-packs/releases/download/sammy-test-pack-1.0.0/test-pack-1.0.0-preview.png",
-          "approved": "2026-12-10"
-        }
-      ]
-    }
-  ]
+  "packs": []
 }
