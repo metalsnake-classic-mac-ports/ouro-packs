@@ -68,7 +68,7 @@ id = "sammy"                  # quagmire, sammy, scout, harry
 port = ">=0.2"                # SemVer range of the port's version it works with
 
 [graphics]                    # optional
-scale = 2                     # high-res: pictures at this whole multiple of the original's size (default 1)
+scale = 2                     # high-res: pictures at 2 or 4 times the original's size (default 1)
 
 [limits]                      # optional, level packs: what they raise (names per game)
 platforms = 20
@@ -86,10 +86,13 @@ Rules:
 - `limits`: each port knows its names and its largest values; a pack over
   them, or with a name the port does not know, needs a newer port and
   does not load (the library says so).
-- `graphics.scale`: any whole number from 1 up (high-res graphics),
-  the same for every picture of the pack. Whole multiples keep the
-  game's positions, masks and collision rectangles exact; a factor like
-  1.5 would need rounding everywhere.
+- `graphics.scale`: 1, 2 or 4 (high-res graphics), the same for every
+  picture of the pack. Whole multiples keep the game's positions, masks
+  and collision rectangles exact; a factor like 1.5 would need rounding
+  everywhere. Each allowed scale is a multiple of the smaller ones, so
+  packs of different scales can be on together: the game draws at the
+  largest and enlarges the others pixel for pixel. 4 is the most a game
+  draws in software (2048 x 1456 for Quagmire).
 - Text in UTF-8. Sizes: the manifest at most 16 KB, the description at
   most 2000 characters.
 
