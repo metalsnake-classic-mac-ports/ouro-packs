@@ -67,6 +67,8 @@ that should not be there.
 
 - Public (the games read `index.json` without a token).
 - Labels: `pack`, `checked`, `problems`, `approved`, `rejected`.
-- Settings → Actions → General → Workflow permissions: "Read and write"
-  (the workflows ask for no more than they need in each file).
+- No setting for the workflows' rights: each asks for what it needs in
+  its `permissions` (the organisation keeps the default at read).
+- A run that fails for GitHub's own reasons (an HTTP 500 happened while
+  testing) leaves no answer in the issue: comment the command again.
 - The account watches the repository, so submissions reach the digest.

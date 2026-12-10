@@ -62,6 +62,13 @@ def markdown_text(text):
     return text.replace("@", "@​")
 
 
+def size_text(size):
+    """A size in bytes as MB, or KB below 1 MB."""
+    if size >= 1_000_000:
+        return f"{size / 1_000_000:.1f} MB"
+    return f"{max(1, round(size / 1000))} KB"
+
+
 def file_list(paths, limit=40):
     lines = [f"- `{markdown_text(path).replace(chr(96), '')}`" for path in paths[:limit]]
     if len(paths) > limit:
@@ -83,7 +90,7 @@ def comment(report):
         for key, label in [("name", "Name"), ("id", "Id"), ("version", "Version"), ("kind", "Kind"), ("game", "Game"), ("port", "Port versions"), ("licence", "Licence")]:
             lines.append(f"| {label} | {markdown_text(manifest.get(key, ''))} |")
         lines.append(f"| Authors | {markdown_text(', '.join(manifest.get('authors', [])))} |")
-        lines.append(f"| Size | {report['size'] / 1_000_000:.1f} MB |")
+        lines.append(f"| Size | {size_text(report['size'])} |")
         if report.get("catalogue"):
             lines.append(f"| Checked against | {markdown_text(report['catalogue'])} |")
         lines.append("")

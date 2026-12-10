@@ -102,6 +102,11 @@ class Texts(unittest.TestCase):
         text = submission.comment(report(replaced=[f"frames/{n}.png" for n in range(100)]))
         self.assertIn("and 60 more", text)
 
+    def test_sizes(self):
+        self.assertEqual(submission.size_text(1_500_000), "1.5 MB")
+        self.assertEqual(submission.size_text(821), "1 KB")
+        self.assertEqual(submission.size_text(250_400), "250 KB")
+
     def test_notes(self):
         text = submission.notes(report(), "7")
         self.assertIn("Submitted in #7", text)
