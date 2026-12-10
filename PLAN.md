@@ -6,9 +6,11 @@ install approved datasets from inside the game. Free of charge; nothing is
 sold.
 
 Status (2026-12-10): phase 1 done (the format, the crate `ouro-pack`,
-Quagmire loads packs with it, its catalogues are here); phase 2 written
-locally and not yet run on GitHub (the issue form, the workflows, the
-reminder in `notify`). Open decisions are marked **(decide)**.
+Quagmire loads packs with it, its catalogues are here); phase 2 live on
+GitHub and tried once end to end with a test pack (issues #1, #2: check,
+reject, approve with a wrong and the right hash, remove); the reminder in
+`notify` is pushed. Next: phase 3, the "Get packs online..." screen.
+Open decisions are marked **(decide)**.
 
 ## The way: a GitHub repository, no server of our own
 
@@ -214,8 +216,8 @@ handles reports of illegal content on its site. What stays:
    command-line tool; the ports read it. Tests with planted bad zips.
    Done for Quagmire and Sammy.
 2. **Repository**: issue form, check, review and remove workflows, the
-   index; the reminder in `notify.py`. Written; to be tried on GitHub with
-   test packs once the repository is there.
+   index; the reminder in `notify.py`. Done; tried with a test pack
+   (synthetic pictures, no game content) on 2026-12-10.
 3. **In the game**: the "Get packs online..." screen in `ouro-ui`,
    install and updates, mods first (they exist today), first in one port,
    then the others.
