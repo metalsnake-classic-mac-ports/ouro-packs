@@ -51,9 +51,15 @@ jobs:
           GH_REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number }}
         run: |
+          # labels by the REST API (gh issue edit goes through GraphQL, which
+          # failed now and then); a label to take off that is not there is fine
+          label() { gh api --silent -X POST "repos/$GH_REPO/issues/$NUMBER/labels" -f "labels[]=$1"; }
+          unlabel() { gh api --silent -X DELETE "repos/$GH_REPO/issues/$NUMBER/labels/$1" 2>/dev/null || true; }
           gh issue comment "$NUMBER" --body-file comment.md
           if [ "$result" = passed ]; then
-            gh issue edit "$NUMBER" --add-label checked --remove-label problems
+            label checked
+            unlabel problems
           else
-            gh issue edit "$NUMBER" --add-label problems --remove-label checked
+            label problems
+            unlabel checked
           fi
