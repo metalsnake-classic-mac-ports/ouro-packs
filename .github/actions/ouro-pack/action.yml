@@ -1,0 +1,30 @@
+# Builds the pack checks (crate ouro-pack of ouro-framework) and puts the
+# tool `ouro-pack` on the PATH. Cached per framework commit.
+name: ouro-pack
+description: Build the ouro-pack tool from ouro-framework
+inputs:
+  ref:
+    description: The ouro-framework branch, tag or commit to build
+    default: main
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: metalsnake-classic-mac-ports/ouro-framework
+        ref: ${{ inputs.ref }}
+        path: .ouro-framework
+        persist-credentials: false
+    - id: commit
+      shell: bash
+      run: echo "sha=$(git -C .ouro-framework rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.ouro-pack
+        key: ouro-pack-${{ runner.os }}-${{ steps.commit.outputs.sha }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: cargo install --locked --path .ouro-framework/crates/ouro-pack --root ~/.ouro-pack
+    - shell: bash
+      run: echo "$HOME/.ouro-pack/bin" >> "$GITHUB_PATH"

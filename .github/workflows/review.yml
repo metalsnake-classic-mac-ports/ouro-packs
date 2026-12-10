@@ -1,0 +1,75 @@
+# The maintainer's answer to a submission, as a comment:
+#   /approve <the first 12 hex digits of the zip's SHA-256>
+#   /reject <the reason>
+# Approving fetches the zip again, checks that it is the one reviewed (its
+# hash) and checks it again, makes a release with the zip and its preview,
+# and adds it to index.json. Only the repository's owner or members can.
+name: review
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  # one change of index.json at a time (with remove.yml)
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      !github.event.issue.pull_request
+      && github.event.issue.state == 'open'
+      && contains(github.event.issue.labels.*.name, 'pack')
+      && (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER')
+      && (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/reject'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      COMMENT_BODY: ${{ github.event.comment.body }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the command
+        run: |
+          # "approve <hash>", "reject" or nothing
+          read -r command approved_hash <<< "$(python3 -I tools/submission.py command)" || true
+          echo "command=${command:-}" >> "$GITHUB_ENV"
+          echo "approved_hash=${approved_hash:-}" >> "$GITHUB_ENV"
+      - name: Reject
+        if: env.command == 'reject'
+        run: |
+          {
+            echo "**Not taken into the library.**"
+            echo
+            python3 -I tools/submission.py reason
+          } > comment.md
+          gh issue edit "$NUMBER" --add-label rejected
+          gh issue close "$NUMBER" --reason "not planned" --comment "$(cat comment.md)"
+      - uses: ./.github/actions/ouro-pack
+        if: env.command == 'approve'
+      - name: Approve
+        if: env.command == 'approve'
+        run: |
+          fail() { gh issue comment "$NUMBER" --body "$1"; exit 1; }
+          url=$(python3 -I tools/submission.py url) || fail "Not approved: no pack found in the issue."
+          curl --fail --silent --show-error --location --proto '=https' --max-filesize 50000000 --output pack.zip "$url" || fail "Not approved: the pack could not be downloaded."
+          hash=$(sha256sum pack.zip | cut -c1-12)
+          [ "$hash" = "$approved_hash" ] || fail "Not approved: the zip is not the one reviewed (its hash is $hash, the approval names $approved_hash). It may have been changed since; the checks have answered for the new one."
+          ouro-pack check --json pack.zip catalogue > report.json || fail "Not approved: the pack does not pass the checks any more."
+          tag=$(ouro-pack publish pack.zip index.json "$GITHUB_REPOSITORY" "$(date -u +%F)" release)
+          python3 -I tools/submission.py notes report.json "$NUMBER" > notes.md
+          gh release create "$tag" release/* --title "$tag" --notes-file notes.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit --quiet --message "feat(index): add $tag" --message "Approved in #$NUMBER."
+          git push --quiet
+          gh issue edit "$NUMBER" --add-label approved --remove-label checked
+          gh issue close "$NUMBER" --reason completed --comment "**In the library** as $tag. Thank you! Players see it in the games' pack library."

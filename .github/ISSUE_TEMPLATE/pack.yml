@@ -1,0 +1,32 @@
+name: Submit a pack
+description: A fan pack for an Ouro port, checked at once and then reviewed for the pack library
+title: "Pack: "
+labels: ["pack"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your pack! The format is described in [FORMAT.md](https://github.com/metalsnake-classic-mac-ports/ouro-packs/blob/main/FORMAT.md): a zip with a `pack.toml` and a `preview.png`, and the files it replaces. Try it in the game first (game library, "Add from a file..."): the game runs the same checks.
+
+        The checks run as soon as you submit, and answer here. A pack that passes is reviewed by MetalSnake and then appears in the games' pack library.
+  - type: textarea
+    id: pack
+    attributes:
+      label: The pack
+      description: Drag the zip in here (up to 25 MB). A larger pack (up to 50 MB) as the link to its download in a release of your own GitHub repository.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything the review should know
+      description: Optional. What the pack changes, how to see it in the game.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: The content is my own work, or I may share it under the licence named in its pack.toml.
+          required: true
+        - label: It contains none of the original games' files (pictures, sounds, music or levels taken from them).
+          required: true

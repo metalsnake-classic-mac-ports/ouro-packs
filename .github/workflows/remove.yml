@@ -1,0 +1,45 @@
+# Take a pack out of the library (Actions -> remove -> Run workflow): it
+# leaves index.json, and the releases of all its versions are deleted with
+# their files and tags. Players who installed it keep their copy; their
+# game shows it as no longer in the library.
+name: remove
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: The pack's id (as in index.json)
+        required: true
+      reason:
+        description: Why (goes into the commit)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PACK_ID: ${{ inputs.id }}
+      REASON: ${{ inputs.reason }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/ouro-pack
+      - name: Remove
+        run: |
+          tags=$(ouro-pack remove index.json "$PACK_ID")
+          for tag in $tags; do
+            gh release delete "$tag" --yes --cleanup-tag
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit --quiet --message "feat(index): remove $PACK_ID" --message "$REASON"
+          git push --quiet

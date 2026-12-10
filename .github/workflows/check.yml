@@ -1,0 +1,59 @@
+# A new or edited submission (an issue with the label "pack"): fetch the
+# zip it links, check it against the catalogues, answer in the issue.
+#
+# The issue is a stranger's text: it reaches the steps only in environment
+# variables, and tools/submission.py takes from it nothing but a link of a
+# fixed pattern. The zip is only read by ouro-pack, never run.
+name: check
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'pack')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/ouro-pack
+      - name: Check
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if ! url=$(python3 -I tools/submission.py url); then
+            python3 -I tools/submission.py no-pack > comment.md
+            echo "result=problems" >> "$GITHUB_ENV"
+          elif ! curl --fail --silent --show-error --location --proto '=https' --max-filesize 50000000 --output pack.zip "$url"; then
+            python3 -I tools/submission.py not-fetched > comment.md
+            echo "result=problems" >> "$GITHUB_ENV"
+          else
+            # exit status 1: problems in the pack; 2: the check itself failed
+            status=0
+            ouro-pack check --json pack.zip catalogue > report.json || status=$?
+            if [ "$status" -gt 1 ]; then exit "$status"; fi
+            python3 -I tools/submission.py comment report.json > comment.md
+            if [ "$status" -eq 0 ]; then echo "result=passed" >> "$GITHUB_ENV"; else echo "result=problems" >> "$GITHUB_ENV"; fi
+          fi
+      - name: Answer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --body-file comment.md
+          if [ "$result" = passed ]; then
+            gh issue edit "$NUMBER" --add-label checked --remove-label problems
+          else
+            gh issue edit "$NUMBER" --add-label problems --remove-label checked
+          fi
