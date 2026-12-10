@@ -1,8 +1,9 @@
 # Pack format (draft)
 
 The format of a fan dataset ("pack") for the Ouro ports, the same for all
-of them, and of the library's index. Draft of 2026-12-10, phase 1 of
-[PLAN.md](PLAN.md); nothing reads it yet. Open points are marked
+of them, and of the library's index. Of 2026-12-10, phase 1 of
+[PLAN.md](PLAN.md). The crate `ouro-pack` in `ouro-framework` implements
+it (manifest, checks, catalogue, index); no port reads packs with it yet. Open points are marked
 **(decide)**.
 
 ## Where the ports stand (2026-12-10)
@@ -78,8 +79,8 @@ Rules:
 
 - **No list of what it replaces**: the files themselves say it, and the
   library shows it from them. Rule 8 of the ports names "what it
-  replaces" as a field; a second list could only disagree with the files.
-  **(decide)**
+  replaces" as a field; a second list could only disagree with the files
+  (decided 2026-12-10).
 - `game.port`: the uploader states what they tried. The index offers a
   pack only to ports in its range, and the game hides the others.
 - `limits`: each port knows its names and its largest values; a pack over
@@ -97,23 +98,52 @@ Rules:
 Run by the library's Actions on every submission and by the game on every
 install:
 
-- the zip: at most 50 MB; unpacked at most 150 MB and no file packed
-  more than 20 times smaller than it is (zip bombs); at most 4 times as
-  many files as the game's data pack has (below); no paths with `..`, no
-  absolute paths, no links, no directories other than the game's;
-- types by extension and by content: `.png` (decoded), `.wav`, `.flac`,
-  `.ogg` (decoded), `.txt`, `.toml`; nothing else;
+- the zip: at most 50 MB; unpacked at most 150 MB; no file over 1 MB
+  packed more than 20 times smaller than it is (zip bombs; a small level
+  file of zeros may pack well); at most 4 times as many files as the
+  game's data pack has (below); its sizes as the zip gives them;
+- paths: relative, `/` between the parts, no part empty, `.` or `..`, no
+  `\` or `:`, no links; no two files whose names differ only in upper and
+  lower case (one file on macOS and Windows);
+- what zip tools add (`__MACOSX/`, `.DS_Store`, `Thumbs.db`,
+  `desktop.ini`) is left out without a word;
+- types by extension (lower case) and by content: `.png` decoded whole (at
+  most 8192 pixels a side and 16 million pixels: a small file may claim a
+  huge picture), `.wav`, `.flac`, `.ogg` decoded whole (at most 20
+  minutes), `.txt`, `.gpl` (S.C.Out's palette) and `.toml` UTF-8; nothing
+  else;
 - the manifest: all fields present and valid, `kind` and `game.id` known;
-- for a mod: every file is a file of the game's data pack or fits one of
-  the port's patterns for extra files (in-between steps, facing left);
-  pictures at `scale` times the original's size.
+- the manifest's game is the catalogue's, its port range holds the
+  catalogue's port version;
+- for a mod: every file is a file of the game's data pack; pictures at
+  `scale` times the original's size. Extra files a port may load beyond
+  its data pack (in-between steps, facing left) come into the catalogue
+  once a port loads them;
+- for a level pack: new files only in the game's folders; its files that
+  replace the game's at `scale`, its new pictures at any size.
+
+Without a readable manifest the checks that need its kind and scale are
+left out, so the report is not full of follow-ups.
 
 The last check needs to know the game's files without the game's data
 (the originals' content must not be in the public repository). So each
 port's extract tool also writes a **catalogue**: per file of the data pack
 its path and, for pictures, its size, plus the patterns of extra files. No
 content, only names and numbers; it goes into the library repository,
-one per port version (`catalogue/<game>-<port version>.txt`).
+one per port version (`catalogue/<game>-<port version>.txt`):
+
+```text
+Ouro pack catalogue 1
+game sammy
+port 0.1.0
+screen 640x480
+picture 32x32 frames/robot/roll-1.png
+file sounds/128.wav
+```
+
+A picture's size comes before its path, so a path may hold spaces. The
+data pack's own `pack.txt` is not in it. `ouro-pack catalogue` writes one
+from a data pack; the ports' extract tools can call it.
 
 ### How the limits were chosen
 

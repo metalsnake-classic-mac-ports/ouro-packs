@@ -5,7 +5,8 @@ datasets, MetalSnake reviews each one and approves or rejects it, players
 install approved datasets from inside the game. Free of charge; nothing is
 sold.
 
-Status: plan, nothing built. Open decisions are marked **(decide)**.
+Status: phase 1 under way: the crate `ouro-pack` (ouro-framework) checks packs; no port
+reads them with it yet. Open decisions are marked **(decide)**.
 
 ## The way: a GitHub repository, no server of our own
 
