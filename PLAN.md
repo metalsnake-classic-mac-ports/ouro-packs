@@ -12,8 +12,10 @@ reject, approve with a wrong and the right hash, remove); the reminder in
 `notify` is pushed. Phase 3 done in Quagmire (local commits): the screen
 "Get packs online..." (ouro-ui `online`), fetching with ouro-pack's
 feature `online`, install and update; tried live against a local library
-(`OURO_PACKS_INDEX`) and the real, empty index. Still open in phase 3:
-installed packs the library no longer has. Next: phase 4, level packs.
+(`OURO_PACKS_INDEX`) and the real, empty index; packs installed from
+the library that it no longer has are listed as withdrawn (on this screen
+only: the game goes online nowhere else). Framework v0.3.0 tagged. Next:
+Quagmire's release with it, then phase 4, level packs.
 Open decisions are marked **(decide)**.
 
 ## The way: a GitHub repository, no server of our own
