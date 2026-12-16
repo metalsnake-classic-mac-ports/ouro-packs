@@ -12,7 +12,7 @@ it (manifest, checks, catalogue, index); no port reads packs with it yet. Open p
 |---|---|---|---|
 | Quagmire + Sammy | 0.1.0 | `Quagmire data pack 1` (Sammy: second line `game Sammy the Cyclebot`) | a zip loaded over the pack, file by file, from the game library; `pack.txt` gives `name` and `game` |
 | S.C.Out | 0.2.1 | `S.C.Out data pack 1` | none |
-| Harry | 0.3.0 | `Harry the Handsome Executive data pack 8` | none; the original's custom worlds (`Hwld`) planned as level packs |
+| Harry | 0.3.0 | `Harry the Handsome Executive data pack 8` | none loaded yet; world packs (the original's custom worlds, `Hwld`, converted) written and read since 2026-12-16 |
 
 What a mod can replace, by port:
 
@@ -32,6 +32,13 @@ What a mod can replace, by port:
 Level packs: S.C.Out's levels are `levels/NNN.txt` (40 × 24, a fixed
 size), Harry's `levels/NN.txt` plus `world.txt`, Quagmire's `levels.txt`.
 None of the ports has a second set of levels with its own records yet.
+
+Harry's world packs (2026-12-16, `harry_data::pack::write_world`) are a
+whole world: `world.txt`, `levels/`, `tiles.txt` with the tile pictures
+not in the data pack, `world/` (story pictures and title cards),
+`texts.txt`, `world_sounds/`. A world pack's pictures have the ids of
+Episode 1's but other sizes, so Harry's catalogue (`ouro-harry
+--catalogue`) lists `world/` without picture sizes.
 
 ## The pack
 
