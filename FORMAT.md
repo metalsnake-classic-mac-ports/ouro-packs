@@ -12,7 +12,7 @@ it (manifest, checks, catalogue, index); no port reads packs with it yet. Open p
 |---|---|---|---|
 | Quagmire + Sammy | 0.1.0 | `Quagmire data pack 1` (Sammy: second line `game Sammy the Cyclebot`) | a zip loaded over the pack, file by file, from the game library; `pack.txt` gives `name` and `game` |
 | S.C.Out | 0.2.1 | `S.C.Out data pack 1` | none |
-| Harry | 0.3.0 | `Harry the Handsome Executive data pack 8` | none loaded yet; world packs (the original's custom worlds, `Hwld`, converted) written and read since 2026-12-16 |
+| Harry | 0.3.0 | `Harry the Handsome Executive data pack 8` | world packs (the original's custom worlds, `Hwld`, converted; 2026-12-16) and graphics mods (a replaced `Harry Graphics`, converted; 2026-12-17), added and switched on its WORLDS page |
 
 What a mod can replace, by port:
 
