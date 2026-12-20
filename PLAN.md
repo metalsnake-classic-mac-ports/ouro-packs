@@ -9,13 +9,20 @@ Status (2026-12-10): phase 1 done (the format, the crate `ouro-pack`,
 Quagmire loads packs with it, its catalogues are here); phase 2 live on
 GitHub and tried once end to end with a test pack (issues #1, #2: check,
 reject, approve with a wrong and the right hash, remove); the reminder in
-`notify` is pushed. Phase 3 done in Quagmire (local commits): the screen
-"Get packs online..." (ouro-ui `online`), fetching with ouro-pack's
-feature `online`, install and update; tried live against a local library
+`notify` is pushed. Phase 3 done in Quagmire and released with it
+(Quagmire 0.2.0, framework v0.4.0, 2026-12-10): the screen "Get packs
+online..." (ouro-ui `online`), fetching with ouro-pack's feature
+`online`, install and update; tried live against a local library
 (`OURO_PACKS_INDEX`) and the real, empty index; packs installed from
 the library that it no longer has are listed as withdrawn (on this screen
-only: the game goes online nowhere else). Framework v0.3.0 tagged. Next:
-Quagmire's release with it, then phase 4, level packs.
+only: the game goes online nowhere else). Since then (on `main`, not
+released): Quagmire takes high-res mods (scale 2 and 4); Harry reads
+packs with `ouro-pack` - world packs (kind `levels`, the first level
+packs a port plays, each with its own records and saves) and graphics
+mods, both converted from the original's fan files on its WORLDS page.
+Next: Harry's catalogue here and "Get packs online..." in Harry, then
+S.C.Out (phase 3 for the other ports); level packs for Quagmire and
+S.C.Out (phase 4).
 Open decisions are marked **(decide)**.
 
 ## The way: a GitHub repository, no server of our own
@@ -58,9 +65,9 @@ What it costs:
 ## 1. The dataset format comes first
 
 The checks and the game both read it, so it has to exist before either.
-Today a dataset is a zip with a `pack.txt` (`name`, `game`); "the
-dataset's own config file (licence, version, limits) is still to come"
-(Quagmire NOTES.md).
+Before 2026-12-10 a dataset was a zip with a `pack.txt` (`name`,
+`game`), without licence, version or limits; the manifest below
+replaced it (done: FORMAT.md).
 
 - A manifest per dataset, the same for all ports: id, name, author,
   licence (SPDX id), version (SemVer), its kind (below), game and game
@@ -226,10 +233,12 @@ handles reports of illegal content on its site. What stays:
    (synthetic pictures, no game content) on 2026-12-10.
 3. **In the game**: the "Get packs online..." screen in `ouro-ui`,
    install and updates, mods first (they exist today), first in one port,
-   then the others.
+   then the others. Done in Quagmire (0.2.0); Harry and S.C.Out open.
 4. **Level packs**: each port's game library gets entries for them, with
    their own records and saves; needs a level format per port that fans
-   can write (S.C.Out and Harry have editors in the original).
+   can write (S.C.Out and Harry have editors in the original). Begun in
+   Harry: its world packs (converted custom worlds) play with their own
+   records and saves on its WORLDS page.
 5. **Later**: a signed index; an own server (below) if GitHub's limits
    bite.
 

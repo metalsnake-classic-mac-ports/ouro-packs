@@ -3,22 +3,25 @@
 The format of a fan dataset ("pack") for the Ouro ports, the same for all
 of them, and of the library's index. Of 2026-12-10, phase 1 of
 [PLAN.md](PLAN.md). The crate `ouro-pack` in `ouro-framework` implements
-it (manifest, checks, catalogue, index); no port reads packs with it yet. Open points are marked
-**(decide)**.
+it (manifest, checks, catalogue, index); Quagmire and Harry read packs
+with it. Open points are marked **(decide)**.
 
-## Where the ports stand (2026-12-10)
+## Where the ports stand (2026-12-20)
 
-| Port | Version | Data pack (`pack.txt`) | Fan datasets today |
+"Released" is the last tag; what came after it is on `main`, in no release yet.
+
+| Port | Released | Data pack (`pack.txt`) | Packs |
 |---|---|---|---|
-| Quagmire + Sammy | 0.1.0 | `Quagmire data pack 1` (Sammy: second line `game Sammy the Cyclebot`) | a zip loaded over the pack, file by file, from the game library; `pack.txt` gives `name` and `game` |
-| S.C.Out | 0.2.1 | `S.C.Out data pack 1` | none |
-| Harry | 0.3.0 | `Harry the Handsome Executive data pack 8` | world packs (the original's custom worlds, `Hwld`, converted; 2026-12-16) and graphics mods (a replaced `Harry Graphics`, converted; 2026-12-17), added and switched on its WORLDS page |
+| Quagmire + Sammy | 0.2.0 (2026-12-10) | `Quagmire data pack 1` (Sammy: second line `game Sammy the Cyclebot`) | mods, added in the game library or installed from the library ("Get packs online..."), since 0.2.0; high-res mods (scale 2 and 4) after 0.2.0; level packs are refused |
+| S.C.Out | 0.2.1 (2026-11-23) | `S.C.Out data pack 1` | none (does not use `ouro-pack` yet) |
+| Harry | 0.3.0 (2026-12-09) | `Harry the Handsome Executive data pack 8` | after 0.3.0: world packs (kind `levels`; the original's custom worlds, `Hwld`, converted, 2026-12-16) and graphics mods (kind `mod`; a replaced `Harry Graphics` converted, 2026-12-17), added and switched on on its WORLDS page, also converted by `ouro-harry --convert`; not yet in "Get packs online..." |
 
 What a mod can replace, by port:
 
 - **Quagmire / Sammy**: `frames/GROUP/NAME.png` (every sprite frame on its
   own), `pictures/`, `patterns/`, `sounds/`; Sammy also `texts/ending.txt`
-  and its font. Planned: frames at a whole multiple of their size, frames
+  and its font; with `graphics.scale` 2 or 4 every picture at that
+  multiple of its size (high-res). Planned (Quagmire TODO.md): frames
   facing left, in-between animation steps (`roll-1+1.png`), whole sheets
   cut into frames on loading.
 - **S.C.Out**: `graphics/tiles/`, `objects/`, fonts, `box/`, `icons/`,
@@ -31,7 +34,8 @@ What a mod can replace, by port:
 
 Level packs: S.C.Out's levels are `levels/NNN.txt` (40 × 24, a fixed
 size), Harry's `levels/NN.txt` plus `world.txt`, Quagmire's `levels.txt`.
-None of the ports has a second set of levels with its own records yet.
+Harry's world packs are the only level packs a port plays so far, each
+with its own records, saved games and Continue.
 
 Harry's world packs (2026-12-16, `harry_data::pack::write_world`) are a
 whole world: `world.txt`, `levels/`, `tiles.txt` with the tile pictures
