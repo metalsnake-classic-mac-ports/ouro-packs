@@ -25,4 +25,6 @@ write() {
 }
 
 write Ouro-Quagmire ouro-quagmire quagmire sammy
-# S.C.Out and Harry: once they load packs (each port's TODO.md)
+# Harry loads packs after 0.3.0: run once a release has them
+write "Ouro-Harry the Handsome Executive" ouro-harry harry
+# S.C.Out: once it loads packs (its TODO.md)

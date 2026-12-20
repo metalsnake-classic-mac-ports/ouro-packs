@@ -20,9 +20,12 @@ released): Quagmire takes high-res mods (scale 2 and 4); Harry reads
 packs with `ouro-pack` - world packs (kind `levels`, the first level
 packs a port plays, each with its own records and saves) and graphics
 mods, both converted from the original's fan files on its WORLDS page.
-Next: Harry's catalogue here and "Get packs online..." in Harry, then
-S.C.Out (phase 3 for the other ports); level packs for Quagmire and
-S.C.Out (phase 4).
+Since 2026-12-20 (on `main`): "Get packs online..." in Harry, on its
+WORLDS page, offering world packs and graphics mods; the screen's
+threads are shared now (ouro-ui `get_packs`, Quagmire uses them too).
+Next: Harry's catalogue here with its next release (`tools/catalogues.sh`
+writes it), then S.C.Out (phase 3); level packs for Quagmire and S.C.Out
+(phase 4).
 Open decisions are marked **(decide)**.
 
 ## The way: a GitHub repository, no server of our own
@@ -233,7 +236,8 @@ handles reports of illegal content on its site. What stays:
    (synthetic pictures, no game content) on 2026-12-10.
 3. **In the game**: the "Get packs online..." screen in `ouro-ui`,
    install and updates, mods first (they exist today), first in one port,
-   then the others. Done in Quagmire (0.2.0); Harry and S.C.Out open.
+   then the others. Done in Quagmire (0.2.0) and Harry (on `main`,
+   2026-12-20); S.C.Out open.
 4. **Level packs**: each port's game library gets entries for them, with
    their own records and saves; needs a level format per port that fans
    can write (S.C.Out and Harry have editors in the original). Begun in

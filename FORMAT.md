@@ -14,7 +14,7 @@ with it. Open points are marked **(decide)**.
 |---|---|---|---|
 | Quagmire + Sammy | 0.2.0 (2026-12-10) | `Quagmire data pack 1` (Sammy: second line `game Sammy the Cyclebot`) | mods, added in the game library or installed from the library ("Get packs online..."), since 0.2.0; high-res mods (scale 2 and 4) after 0.2.0; level packs are refused |
 | S.C.Out | 0.2.1 (2026-11-23) | `S.C.Out data pack 1` | none (does not use `ouro-pack` yet) |
-| Harry | 0.3.0 (2026-12-09) | `Harry the Handsome Executive data pack 8` | after 0.3.0: world packs (kind `levels`; the original's custom worlds, `Hwld`, converted, 2026-12-16) and graphics mods (kind `mod`; a replaced `Harry Graphics` converted, 2026-12-17), added and switched on on its WORLDS page, also converted by `ouro-harry --convert`; not yet in "Get packs online..." |
+| Harry | 0.3.0 (2026-12-09) | `Harry the Handsome Executive data pack 8` | after 0.3.0: world packs (kind `levels`; the original's custom worlds, `Hwld`, converted, 2026-12-16) and graphics mods (kind `mod`; a replaced `Harry Graphics` converted, 2026-12-17), added and switched on on its WORLDS page, also converted by `ouro-harry --convert`; both offered by "Get packs online..." on the WORLDS page (2026-12-20); its catalogue comes with the next release |
 
 What a mod can replace, by port:
 
