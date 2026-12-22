@@ -15,7 +15,8 @@ online..." (ouro-ui `online`), fetching with ouro-pack's feature
 `online`, install and update; tried live against a local library
 (`OURO_PACKS_INDEX`) and the real, empty index; packs installed from
 the library that it no longer has are listed as withdrawn (on this screen
-only: the game goes online nowhere else). Since then (on `main`, not
+only: the game goes online nowhere else, but for online leaderboards,
+allowed since 2026-12-22, none yet). Since then (on `main`, not
 released): Quagmire takes high-res mods (scale 2 and 4); Harry reads
 packs with `ouro-pack` - world packs (kind `levels`, the first level
 packs a port plays, each with its own records and saves) and graphics
