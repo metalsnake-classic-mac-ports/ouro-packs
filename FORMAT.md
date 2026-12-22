@@ -16,6 +16,12 @@ with it. Open points are marked **(decide)**.
 | S.C.Out | 0.2.1 (2026-11-23) | `S.C.Out data pack 1` | none (does not use `ouro-pack` yet) |
 | Harry | 0.3.0 (2026-12-09) | `Harry the Handsome Executive data pack 8` | after 0.3.0: world packs (kind `levels`; the original's custom worlds, `Hwld`, converted, 2026-12-16) and graphics mods (kind `mod`; a replaced `Harry Graphics` converted, 2026-12-17), added and switched on on its WORLDS page, also converted by `ouro-harry --convert`; both offered by "Get packs online..." on the WORLDS page (2026-12-20); its catalogue comes with the next release |
 
+The Atari ST ports have a library of their own with the same format
+(`metalsnake-classic-atarist-ports/ouro-packs`; `ouro_pack::online::library_of`
+says which one a game asks). Ouro Thriller (`thriller`, not released yet) loads
+mods at scale 1 and level packs (`levels/001.txt` and on); a mod with files in
+`levels/` is refused.
+
 What a mod can replace, by port:
 
 - **Quagmire / Sammy**: `frames/GROUP/NAME.png` (every sprite frame on its
@@ -75,7 +81,7 @@ Sammy with twice as many animation steps.
 homepage = "https://..."      # optional
 
 [game]
-id = "sammy"                  # quagmire, sammy, scout, harry
+id = "sammy"                  # quagmire, sammy, scout, harry, thriller
 port = ">=0.2"                # SemVer range of the port's version it works with
 
 [graphics]                    # optional
