@@ -19,7 +19,7 @@ with it. Open points are marked **(decide)**.
 The Atari ST ports have a library of their own with the same format
 (`metalsnake-classic-atarist-ports/ouro-packs`; `ouro_pack::online::library_of`
 says which one a game asks). Ouro Thriller (`thriller`, not released yet) loads
-mods at scale 1 and level packs (`levels/001.txt` and on); a mod with files in
+mods, also high-res (scale 2 and 4), and level packs (`levels/001.txt` and on); a mod with files in
 `levels/` is refused.
 
 What a mod can replace, by port:
