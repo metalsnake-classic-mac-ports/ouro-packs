@@ -35,7 +35,7 @@ jobs:
       COMMENT_BODY: ${{ github.event.comment.body }}
       ISSUE_BODY: ${{ github.event.issue.body }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Read the command
         run: |
           # "approve <hash>", "reject" or nothing
