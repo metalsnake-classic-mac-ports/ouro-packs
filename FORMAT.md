@@ -1,10 +1,10 @@
-# Pack format (draft)
+# Pack format
 
 The format of a fan dataset ("pack") for the Ouro ports, the same for all
-of them, and of the library's index. Of 2026-12-10, phase 1 of
-[PLAN.md](PLAN.md). The crate `ouro-pack` in `ouro-framework` implements
+of them, and of the library's index (decided 2026-12-10; the library's plan
+is in [PLAN.md](PLAN.md)). The crate `ouro-pack` in `ouro-framework` implements
 it (manifest, checks, catalogue, index); Quagmire and Harry read packs
-with it. Open points are marked **(decide)**.
+with it.
 
 ## Where the ports stand (2026-12-20)
 
@@ -192,7 +192,9 @@ animation steps, then fixed.
 
 ## The index
 
-`index.json` on the library's GitHub Pages, built on every merge:
+`index.json` in the library's repository, changed when a pack is approved or
+removed. The games read it from
+`https://raw.githubusercontent.com/metalsnake-classic-mac-ports/ouro-packs/main/index.json`:
 
 ```json
 {

@@ -51,8 +51,8 @@ that should not be there.
   the sizes of the pictures (names and numbers only, no content of the
   games). Made by `tools/catalogues.sh` after a port's release; it builds
   the ports next to this repository and asks them (`--catalogue`). The
-  `0.1.0` ones come from Quagmire's development state after 0.1.0 (which
-  could not load these packs yet) and are replaced at its next release.
+  `0.1.0` ones come from Quagmire's development state after 0.1.0; the
+  released 0.1.0 cannot load these packs, 0.2.0 is the first that can.
 - `.github/`: the submission form and the workflows `check` (on every
   submission), `review` (`/approve`, `/reject`) and `remove`; they build
   the checks (`ouro-pack`) from
@@ -60,8 +60,8 @@ that should not be there.
 - `tools/submission.py`: what the workflows read from issues and comments
   and the texts they answer with (tests: `python3 -I -m unittest discover
   -s tools`).
-- [PLAN.md](PLAN.md): how the library came to be this way; [FORMAT.md](FORMAT.md):
-  the pack format.
+- [PLAN.md](PLAN.md): what is still to do, and why the library is built this
+  way; [FORMAT.md](FORMAT.md): the pack format.
 
 ### Setting up the repository on GitHub
 
